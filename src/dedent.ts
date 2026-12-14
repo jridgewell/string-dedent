@@ -39,7 +39,7 @@ function dedent<A extends unknown[], R, T>(
   // TODO: This is just `String.cooked`: https://tc39.es/proposal-string-cooked/
   let s = getCooked(strings, 0);
   for (let i = 1; i < strings.length; i++) {
-    s += arguments[i] + getCooked(strings, i);
+    s += `${arguments[i]}${getCooked(strings, i)}`;
   }
   return s;
 }
