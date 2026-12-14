@@ -33,6 +33,18 @@ describe('actual usage testing', () => {
     expect(actual).toBe('testing\nthis\nfoobar');
   });
 
+  it('uses template literal coercion for object substitutions', () => {
+    const value = {
+      toString: () => 'display label',
+      valueOf: () => 42,
+    };
+
+    const actual = dd`
+      Value: ${value}
+    `;
+    expect(actual).toBe(`Value: ${value}`);
+  });
+
   describe('called as wrapped tagged template', () => {
     it('trims cooked', () => {
       const wrapped = dd(cooked);
